@@ -3,6 +3,7 @@ import {
   defineConfig as coreDefineConfig,
   defaultContractOutputPath,
 } from '@internal/config/config-types';
+import type { PostgresControlConnection } from '@internal/driver-postgres/control';
 import {
   PrismaSchemaContractEntry,
   typescriptContractEntryWithCapabilities,
@@ -54,7 +55,7 @@ export interface PostgresConfigOptions<Path extends string = string> {
   readonly contract: string | PostgresContractEntry<Path> | ContractConfig;
   readonly output?: string;
   readonly db?: {
-    readonly connection?: string;
+    readonly connection?: PostgresControlConnection;
   };
   readonly extensions?: readonly ControlExtensionDescriptor<'sql', 'postgres'>[];
   readonly migrations?: {
