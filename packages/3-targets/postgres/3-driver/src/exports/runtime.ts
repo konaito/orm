@@ -194,7 +194,10 @@ const postgresRuntimeDriverDescriptor: Omit<
 export default postgresRuntimeDriverDescriptor;
 export { suppressIdleConnectionErrors } from '@internal/utils/suppress-idle-connection-errors';
 export {
+  type PasswordRefusal,
   type PostgresPassword,
+  passwordInUrlRefusal,
+  passwordTypeRefusal,
   urlHasPassword,
   whatwgUrlOf,
 } from '../connection-password';
