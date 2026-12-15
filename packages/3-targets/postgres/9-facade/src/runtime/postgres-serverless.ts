@@ -1,5 +1,6 @@
 import postgresAdapter from '@internal/adapter-postgres/runtime';
 import type { Contract } from '@internal/contract/types';
+import type { PostgresPassword } from '@internal/driver-postgres/runtime';
 import postgresDriver, {
   createPgClient,
   suppressIdleConnectionErrors,
@@ -19,7 +20,7 @@ import { redactDatabaseUrl } from '@internal/utils/redact-db-url';
 import { postgresError } from '../errors';
 import { validatePostgresContract } from '../static/contract-from-json';
 import { buildPostgresStaticContext } from '../static/postgres-static';
-import { type PostgresPassword, resolvePostgresUrlInput } from './binding';
+import { resolvePostgresUrlInput } from './binding';
 import {
   buildPostgresRuntimeBoundMembers,
   type PostgresLifecycleMembers,
